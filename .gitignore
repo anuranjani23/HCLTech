@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.env
+backend/triage.db
+modelling/artifacts/*.joblib
+# large raw file: share it over Drive and put it in data/raw/ locally
+data/raw/telecom_corpus_supplimental.csv
+data/raw/Comcast_telecom_complaints_data.csv

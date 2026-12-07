@@ -1,0 +1,18 @@
+# core: data, preprocessing, modelling (offline, CPU)
+numpy>=1.26
+pandas>=2.1
+scikit-learn>=1.4
+joblib>=1.3
+pydantic>=2.6
+
+# backend API
+fastapi>=0.110
+uvicorn>=0.29
+
+# tests
+pytest>=8.0
+
+# OPTIONAL upgrades (the system runs without them):
+# sentence-transformers>=2.7    # EMBEDDER=e5 -> multilingual-e5-base for linking/retrieval across Hindi/English
+# transformers>=4.40 torch>=2.2 # USE_ZEROSHOT=1 -> DeBERTa / XLM-R zero-shot second opinion
+# LLM: install Ollama separately (https://ollama.com), then: ollama pull qwen2.5:3b-instruct
