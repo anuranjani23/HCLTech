@@ -1,114 +1,192 @@
-# Telecom Complaint Triage Assistant (TeleResolve AI)
+# TeleResolve AI — Telecom Complaint Triage Assistant
 
-HCLTech Future Ready AI Engineer Hackathon, Use Case 1. A decision-support tool for a human agent:
-it masks personal data, classifies a complaint with confidence, links duplicates, retrieves approved
-evidence, suggests a next action and drafts a customer-safe reply **for agent review**. It never sends
-messages, issues refunds, changes accounts or invents service status.
+A hackathon prototype (HCLTech Future Ready AI Engineer Hackathon, Use Case 1) that helps a telecom support agent **classify complaints with confidence**, **link duplicates and related incidents**, **retrieve approved evidence**, **suggest a next action** and **draft a customer-safe reply for review**.
 
-## Layout: one folder per part of the team
+It is decision support, not automation: it never issues refunds, changes accounts or invents service status.
 
-```
-common/          shared code: label taxonomy, PII masking, text normalization, thresholds, embedder
+## Problem
+
+Service desks receive large volumes of complaints about network outages, billing errors, recharge failures and activation. Manual triage is slow, duplicate complaints about the same outage are handled one by one, and replies are inconsistent. A naive AI assistant makes this worse if it confidently guesses a category, links unrelated complaints because they share a keyword, or promises a refund or a restoration time it cannot back up.
+
+TeleResolve AI needs to be fast where the evidence is clear, and hand the case to a person, with a reason, where it is not.
+
+## Implemented features
+
+- **PII masking first:** phone numbers, emails, account IDs and names are replaced with `[PHONE]`, `[EMAIL]`, `[ACCOUNT]` and `[NAME]` before anything is stored, logged or sent to a model.
+- **Classification with confidence:** category (Network, Billing, Recharge, Activation, Other), 19 intents and urgency from a TF-IDF + logistic regression model trained on English, Hinglish and Hindi complaints. Keyword rules can only *raise* urgency, so a critical case is never hidden.
+- **Ambiguity detection:** a separate model and a vague-text rule catch complaints like "its not working" that look confidently like Network but give nothing to act on.
+- **Duplicate and incident linking:** exact, semantic and borderline matches, restricted to the same operator, service and city within 24 hours. This stops "same keyword, different incident" false links.
+- **Evidence retrieval (RAG):** hybrid search (multilingual e5 + BM25 + rank fusion) over approved FAQs, outage bulletins and resolved cases. Expired and unapproved documents are filtered out before scoring, and every suggestion cites its source ID.
+- **Confidence gate and three-tier routing:**
+  - **Auto-sent by AI:** confidence ≥ 0.85, the models agree, evidence is cited, the safety check passed and nothing is risky. This is an operator switch, and a random 10% of these replies also go to a spot check.
+  - **Needs review:** the agent approves or edits the AI draft.
+  - **Needs your reply:** low confidence, ambiguity, a possible outage without a bulletin, money or account issues, or no evidence.
+- **Constrained drafting:** an NVIDIA-hosted Mistral model writes the reply only from the retrieved evidence. A deterministic safety check blocks refunds, timelines, amounts, unsupported numbers, uncited sources and outage claims without a bulletin. Any failure falls back to a safe template.
+- **Agent console and customer chat:** a dashboard of status and category tiles, complaint lists and a detail view (evidence, related complaints, why-this-label terms, suggested action, editable draft), plus a simulated customer chat that offers tap options instead of free text.
+- **Full audit trail:** every prediction, evidence ID, draft, agent decision and LLM call (model, prompt version, latency, hashes) is stored in SQLite.
+
+## Stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | HTML, CSS, JavaScript (no build step) |
+| Backend | Python, FastAPI, Uvicorn, Pydantic |
+| Classification | scikit-learn: TF-IDF (word + character n-grams) + logistic regression |
+| Retrieval (RAG) | ChromaDB, `intfloat/multilingual-e5-small`, BM25, reciprocal rank fusion |
+| LLM | NVIDIA API (OpenAI-compatible), Mistral; temperature 0, JSON output, 20 s timeout |
+| Database | SQLite (9 audit tables from the design) |
+| Tests | pytest |
+
+## Repository structure
+
+```text
+common/            # Shared code: labels, PII masking, text normalization, thresholds, embedder
 data/
-  raw/           given data: synthetic_complaints_B01.jsonl (+ telecom_corpus_supplimental.csv, not committed)
-  seeds/         weak labels mined from the corpus (optional)
-  generated/     synthetic batches (G01 = 708 complaints)
-  processed/     masked, validated, split data + duplicate pairs   <- modelling and the backend read this
-  kb/            approved FAQ, outage bulletins, resolved cases     <- the ONE knowledge base everyone uses
-  history/       5,000 past complaints indexed by the RAG package  (never used for training)
-generation/      expands the dataset and builds the KB                         [data-processing]
-preprocessing/   mask PII -> validate -> de-duplicate -> split -> pairs        [data-processing]
-modelling/       train, evaluate, tune linking thresholds                      [modelling]
-retrieval/       RAG: Chroma + multilingual e5 + BM25, duplicates + evidence   [feature/rag-duplicates]
-evaluation/      RAG evaluation set, results and example outputs               [feature/rag-duplicates]
-llm_answering/   NVIDIA / Mistral answering prototype                          [LLM_answering]
+  raw/             # Hand-written seed complaints (B01): held out, never trained on
+  generated/       # Synthetic complaints (708) from generation/
+  processed/       # Masked, validated, split data + labelled duplicate pairs
+  kb/              # Approved FAQs, outage bulletins, resolved cases (the single knowledge base)
+  history/         # 5,000 past complaints for duplicate search
+generation/        # Synthetic data generator and knowledge-base builder
+preprocessing/     # Mask -> validate -> de-duplicate -> split -> duplicate pairs
+modelling/         # Train, evaluate, tune linking thresholds; artifacts/ and reports/
+retrieval/         # RAG package: Chroma + e5 + BM25, duplicates + evidence validation
+evaluation/        # RAG evaluation queries, results and example outputs
+llm_answering/     # NVIDIA / Mistral answering prototype
 backend/
-  triage/        the engine: intake, classify, link+retrieve (RAG or built-in), gate, action, draft, safety
-  app/           FastAPI + SQLite, the API the frontend calls
-  tests/         T-01..T-15 + integration tests
-frontend/        agent console + customer chat                                 [frontend-ui]
-tests/           RAG package tests (run when chromadb is installed)
-run_all.py       data -> models -> RAG index -> demo database -> tests
+  triage/          # Engine: intake, classify, link + retrieve, gate, action, draft, safety
+  app/             # FastAPI endpoints, SQLite persistence, demo database seeding
+  tests/           # Design test cases T-01..T-15 + integration tests
+frontend/          # Agent console + customer chat
+tests/             # RAG package tests
+run_all.py         # One command: data -> models -> RAG index -> demo database -> tests
+INTEGRATION.md     # How the team branches were merged and connected
 ```
 
-How one complaint flows through everyone's part:
+## Run locally
 
-```
-frontend chat ──POST /triage──▶ backend/app ──▶ backend/triage/pipeline.py
-   1 intake + PII mask (common/pii.py)
-   2 classify: modelling/artifacts/classifier.joblib (category, intent, urgency, ambiguity)
-   3 duplicates + evidence: retrieval/ RAG package via triage/rag_adapter.py
-                           (falls back to built-in TF-IDF linking + KB scoring if RAG isn't installed or fails)
-   4 confidence gate + next-best action (rules)
-   5 draft: NVIDIA Mistral via triage/llm.py, checked by triage/safety.py (template if anything fails)
-   6 store in SQLite ──▶ frontend agent console (GET /complaints, POST /review)
-```
+**Requirements:** Python 3.11+.
 
-## Run it
+From the repository root, create and activate a Python environment:
 
-```bash
+```powershell
 python -m venv .venv
-.venv\Scripts\activate            # Windows   (Mac/Linux: source .venv/bin/activate)
-pip install -r requirements.txt     # includes the RAG packages; first RAG run downloads e5 (~470 MB)
-copy .env.example .env              # then put your NVIDIA_API_KEY in .env (optional)
-
-python run_all.py                   # data -> models -> RAG index -> demo database -> tests (a few minutes the first time)
-uvicorn backend.app.main:app --reload --port 8000
+.\.venv\Scripts\Activate.ps1
+pip install numpy pandas scikit-learn joblib "pydantic>=2.10" fastapi uvicorn python-dotenv pytest
 ```
 
-In a second terminal: `cd frontend` then `python -m http.server 5500`, and open http://localhost:5500.
-The badge at the top right shows **Live API**. Check http://localhost:8000/health to see what is active:
+This core install runs the whole system offline. To also enable the RAG package (larger: it installs PyTorch and downloads the e5 model on first use):
+
+```powershell
+pip install "chromadb>=1.0,<2" "sentence-transformers>=5,<7" rank-bm25==0.2.2
+```
+
+Create a **local** `.env` file from the template. Do not commit it:
+
+```powershell
+copy .env.example .env
+```
+
+```dotenv
+NVIDIA_API_KEY=your-nvidia-api-key    # optional: without it, replies use safe templates
+RETRIEVAL_BACKEND=auto                # auto | rag | builtin
+```
+
+Build the data, train and evaluate the models, index the knowledge base and seed a demo database:
+
+```powershell
+python run_all.py
+```
+
+Start the API:
+
+```powershell
+python -m uvicorn backend.app.main:app --reload --port 8000
+```
+
+Check what is active at **http://localhost:8000/health**:
 
 ```json
-{"classifier": true, "retrieval": "rag (Chroma + e5 + BM25)", "llm": "nvidia: mistralai/...", ...}
+{"ok": true, "classifier": true, "retrieval": "rag (Chroma + e5 + BM25)", "llm": "nvidia: mistralai/...", "indexed_complaints": 100}
 ```
 
-Every part degrades safely, so the demo never breaks:
+In a second terminal:
 
-| Part | Full mode | If it's missing or fails |
+```powershell
+cd frontend
+python -m http.server 5500
+```
+
+Open **http://localhost:5500**. The badge at the top right shows **Live API**. If the backend is not running, the frontend switches to demo data automatically.
+
+## Demo walkthrough
+
+| Case | What to do | What the system does |
 |---|---|---|
-| Duplicates + evidence | `retrieval/` RAG package (`RETRIEVAL_BACKEND=auto` uses it once `python -m retrieval ingest` has run) | built-in TF-IDF linking and KB scoring (`retrieval_backend: "builtin"` in the result) |
-| Drafts + duplicate verifier | NVIDIA API (`NVIDIA_API_KEY` in `.env`), Mistral | safe template drafts; borderline duplicates stay "possible" |
-| Zero-shot second opinion | `pip install transformers torch`, `USE_ZEROSHOT=1` | gate runs on the supervised model alone |
+| Confident, safe case | Chat: SIM and activation → eSIM → Activation failed → Just now → Mumbai → type *"scanned the eSIM QR but it says activation pending for 2 days"* → Send | Confidence 0.97, cites FAQ-ACT-002, passes safety, **auto-sent**. The reply appears instantly and is listed under *Auto-sent by AI* for checking |
+| Possible outage | Chat: Network → Mobile data → Not working at all → Since this morning → **Yes** → Jodhpur → *"call me on 9876543210"* → Send | Phone number masked, urgency **Needs review**, action *"check approved outage information and escalate if unconfirmed"*, no outage claim in the draft. The agent edits and sends |
+| Confirmed outage | API or console: Airtel fiber, red LOS light, HSR Layout, Bengaluru | Matches approved bulletin **OUT-DEMO-001**, links the related complaints, action *share bulletin* |
+| Ambiguous | Free text: *"its not working"* | Flagged as vague, routed to a human with a clarifying question |
+| Safety check | Turn **Auto-send** off and repeat the first case | Same draft now waits in *Needs review*: a human decides |
 
-Without the RAG packages or an API key, `pip install -r requirements.txt` can be cut down to the "core"
-block, and everything still runs offline.
+## Expected results
 
-## The data
+Run `python run_all.py`. Reports are written to `modelling/reports/`.
 
-| Set | Rows | What it is |
-|---|---|---|
-| `data/raw/synthetic_complaints_B01.jsonl` | 40 | your hand-written seeds. **Never trained on**: kept as the `seed_test` set |
-| `data/generated/synthetic_G01.jsonl` | 708 | template generator: 24 incident clusters, 38 look-alike hard negatives, 45 ambiguous, 3 languages, PII in ~20% |
-| `data/seeds/corpus_weak.jsonl` | 330 | client sentences from the call-centre corpus, keyword-labelled (weak, opt-in with `--use-weak`) |
-| `data/kb/` | 37 docs | 20 FAQ, 11 bulletins (one expired, one unapproved draft), 6 resolved cases |
-| `data/history/historical_complaints.jsonl` | 5,000 | RAG team's search history (B01 + 4,960 variants); only indexed by `retrieval/`, never trained on |
+| Measure | Result |
+|---|---:|
+| Complaints after preprocessing | 740 (522 train, 178 test, 40 held-out B01) |
+| Complaints with PII masked | 187 |
+| Category accuracy, held-out B01 (40) | **0.95** (keyword-rules baseline: 0.83) |
+| Category accuracy / macro-F1, generated test (178) | 0.96 / 0.96 |
+| Recall on High urgency | 1.00 |
+| Misclassifications sent to a human by the gate | 7 of 7 (test), 2 of 2 (B01), flagging 8–10% of complaints |
+| Look-alike complaints falsely linked (with metadata filter) | **0** of 511 hard negatives |
+| Duplicate retrieval, generated test | precision@3 = 1.00, recall@3 = 0.78 |
+| Draft safety pass rate | 100% (unsafe LLM drafts replaced by templates) |
+| Median triage time (without LLM) | ~15–30 ms per complaint (vs ~2 min manual) |
+| Tests | 32 passed, 1 skipped without chromadb |
 
-More data: `python -m generation.generate_synthetic --batch G02 --seed 8`, then re-run from `preprocess`.
-For more natural wording: `python -m generation.llm_paraphrase --in data/generated/synthetic_G01.jsonl`.
+The generated test set shares the generator's templates, so its score is optimistic. The B01 set, written separately and never trained on, is the fairer measure, but it has only 40 complaints.
 
-## Results (from `modelling/reports/`)
+## API overview
 
-| Set | Keyword rules (manual-triage stand-in) | TF-IDF + LR | Urgency: recall on High | Errors the gate sends to a human |
-|---|---|---|---|---|
-| Generated test (178) | 0.71 acc | **0.96 acc / 0.96 macro-F1** | 1.00 | 7 of 7 (flags 8% of complaints) |
-| B01 seed test (40) | 0.83 acc | **0.95 acc / 0.93 macro-F1** | 1.00 | 2 of 2 (flags 10%) |
+- `/docs` — interactive API documentation
+- `GET /health` — status: classifier, retrieval mode, LLM, indexed complaints
+- `POST /triage` — submit a complaint (text, channel, service, operator, location, timestamp); returns the full triage result
+- `GET /complaints` — all complaints with results and status (`?status=needs|review|auto|done`, `?category=`)
+- `GET /complaints/{id}` — one complaint
+- `GET /queue` — complaints waiting for an agent
+- `POST /review` — `approved`, `edited`, `rejected`, `auto_sent`, `checked` or `flagged`, with optional edited text
+- `GET /metrics` — triage time, acceptance rate, safety pass rate, LLM usage
+- `GET /kb` — approved knowledge-base documents
 
-Duplicate linking (TF-IDF): the metadata filter (same operator, service, city, within 24 h) cuts falsely
-linked look-alikes from up to 13 to **0** of 511 hard negatives; precision@3 = 1.0, recall@3 = 0.78 on the generated test.
-Median triage time is about 13 ms per complaint without an LLM.
+The API never sends anything to a real customer. The customer chat in the frontend is a simulation.
 
-**Read these honestly.** The generated test shares the generator's templates, so it is optimistic; B01 is the
-fairer number but has only 40 rows. TF-IDF cannot match a Hindi complaint to an English one about the same
-outage; those pairs are only shown as "possible" until the e5 embedder or the LLM verifier is enabled.
+## Tests
 
-## How the backend decides (design doc sections 2-3)
+```powershell
+python -m pytest backend/tests tests -q
+```
 
-1. **Intake**: mask phone numbers, emails, account IDs and names before anything else; detect language; read operator and service from the text when missing.
-2. **Classify**: TF-IDF + logistic regression heads for category, intent and urgency (keyword rules can only raise urgency), an ambiguity detector, and optional zero-shot.
-3. **Link + retrieve (RAG)**: the `retrieval/` package searches history and the KB with e5 + BM25 + rank fusion, applies its compatibility gates and evidence validation, and `rag_adapter.py` maps the result to our links and evidence (POSSIBLE_DUPLICATE candidates go to the LLM verifier). **Built-in fallback**: pre-filter by service, location, 24 h window, top-2 categories and operator; then exact match, cosine ≥ t_high is "likely", the borderline band goes to the LLM verifier, and with no LLM it stays "possible". The LLM never creates a link the filter rejected.
-4. **Retrieve**: only approved, unexpired KB docs. Bulletins must match operator, service and location. FAQ scoring combines embedding similarity with the classifier's intent.
-5. **Gate**: vague, low confidence, ambiguous, disagreement, possible incident without a bulletin, account-dependent, or no evidence means needs a human.
-6. **Action**: a rule lookup (share bulletin, check outage, troubleshoot, escalate, clarify), always citing its source.
-7. **Draft (NVIDIA Mistral)**: the LLM sees only the masked complaint, evidence and action, and returns JSON that is validated. `safety.py` blocks refunds, timelines, amounts, unsupported numbers, uncited sources and outage claims without a bulletin. Any failure falls back to a template.
-8. **Store**: everything goes to SQLite (9 tables from the design doc), with every LLM call in `model_calls`.
+These cover the design test cases T-01 to T-15: a normal case with FAQ evidence, duplicates, ambiguity, shared keyword but a different incident, no evidence, blocked promises, PII masking, idempotent reruns, order-independent linking, model disagreement, verifier "no" and invalid JSON, LLM unavailable, uncited sources and expired bulletins. They also cover integration with the RAG package and the NVIDIA LLM. The RAG package's own tests run when `chromadb` is installed.
+
+## Deployment notes
+
+- The frontend is static files and can be hosted anywhere. Point it at a deployed backend with `?api=https://your-backend` or by editing `frontend/js/config.js`.
+- Backend start command (from the repository root): `uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT`.
+- Add the frontend's origin to the CORS list in `backend/app/main.py`.
+- Run `python run_all.py` (or at least `modelling.train` and `retrieval ingest`) on the server before starting. Model files and the Chroma index are not committed.
+- SQLite and the Chroma index live on local disk. On hosts with an ephemeral filesystem they disappear on restart, so use persistent storage for anything beyond a demo.
+- Keep `NVIDIA_API_KEY` in the host's secret settings, never in the repository.
+
+## Known limitations and future work
+
+- **Synthetic data:** training data is template-generated, and the held-out B01 set is only 40 complaints. Real complaints will be messier, and the reported accuracy should not be read as production accuracy.
+- **Chat wording:** the option-only chat turns button taps into short sentences the model rarely saw in training, so those complaints get lower confidence. They are routed to a human safely, but rarely auto-send unless the customer adds a sentence. Next step: train on chat-style text.
+- **Cross-language duplicates:** the built-in TF-IDF fallback cannot match a Hindi complaint to an English one about the same outage; those links stay "possible". The RAG package's multilingual e5 model or the LLM verifier closes this gap.
+- **Confidence is not calibrated:** thresholds (0.60 gate, 0.85 auto-send) were checked on test data. Temperature scaling is future work.
+- **External dependencies:** LLM drafting depends on the NVIDIA API, its key and the configured model name. If the API is unavailable, the system falls back to templates rather than failing.
+- **Outage status:** only approved bulletins confirm an outage. Neighbour reports are a signal, not confirmation, and there is no live network-status feed.
+- **Prototype scope:** single agent view, no login, SQLite storage.
+- **Future enhancements:** live outage-feed integration, fine-tuned multilingual encoder, calibrated confidence, feedback-driven retraining from agent edits, role-based access, production monitoring.
