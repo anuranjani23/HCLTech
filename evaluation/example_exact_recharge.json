@@ -278,13 +278,13 @@
       "review_required": true
     },
     "metrics": {
-      "historical_search_ms": 99.06810001120903,
-      "faq_search_ms": 8.77549999859184,
-      "bulletin_search_ms": 7.349599996814504,
-      "resolved_search_ms": 6.877300009364262,
-      "knowledge_search_ms": 23.09530001366511,
-      "validation_ms": 0.12489999062381685,
-      "total_latency_ms": 122.7536000078544,
+      "historical_search_ms": 110.34899999503978,
+      "faq_search_ms": 6.854700011899695,
+      "bulletin_search_ms": 6.584200018551201,
+      "resolved_search_ms": 7.531900017056614,
+      "knowledge_search_ms": 21.06239998829551,
+      "validation_ms": 0.09159996989183128,
+      "total_latency_ms": 134.62730002356693,
       "historical_candidates_examined": 25,
       "valid_evidence_count": 2,
       "expired_bulletins_rejected": 0

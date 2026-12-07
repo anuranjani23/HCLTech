@@ -1,8 +1,8 @@
-﻿{
+{
   "historical_indexed": 5000,
   "historical_seed_count": 5000,
   "historical_changes": {
-    "updated": 5000,
+    "updated": 0,
     "removed": 0
   },
   "knowledge_indexed": {

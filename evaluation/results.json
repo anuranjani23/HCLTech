@@ -68,8 +68,8 @@
         }
       },
       "latency_ms": {
-        "median": 67.23159999819472,
-        "p95": 82.47704998211702
+        "median": 100.7755499886116,
+        "p95": 214.74857498833444
       },
       "expired_bulletin_rejections_by_source": {},
       "cases": [
@@ -413,8 +413,8 @@
         }
       },
       "latency_ms": {
-        "median": 107.16850000608247,
-        "p95": 132.30612500046846
+        "median": 135.11789999029133,
+        "p95": 208.76237499760464
       },
       "expired_bulletin_rejections_by_source": {
         "OUT-EXP-001": 2,
