@@ -1,0 +1,400 @@
+{
+  "model": {
+    "version": "tfidf-lr-20261207-152332",
+    "C": 4.0,
+    "n_train": 522,
+    "categories": [
+      "Activation",
+      "Billing",
+      "Network",
+      "Other",
+      "Recharge"
+    ],
+    "urgency": [
+      "High",
+      "Normal"
+    ],
+    "intents": [
+      "5g_volte_drop",
+      "bill_higher_than_plan",
+      "broadband_down",
+      "call_drops_poor_coverage",
+      "cancel_service",
+      "data_pack_mismatch",
+      "dispute_charge",
+      "duplicate_charge",
+      "esim_activation_pending",
+      "fiber_activation_pending",
+      "fiber_down",
+      "intl_roaming_query",
+      "kyc_pending",
+      "mnp_port_in_stuck",
+      "no_network",
+      "slow_data",
+      "spam_calls_dnd",
+      "unwanted_vas_charge",
+      "upi_recharge_not_reflected"
+    ],
+    "sources": {
+      "synthetic_G01": 522
+    }
+  },
+  "policy": {
+    "low_confidence": 0.6,
+    "ambiguity_gap": 0.15
+  },
+  "sets": {
+    "test": {
+      "n": 178,
+      "category": {
+        "accuracy": 0.961,
+        "macro_f1": 0.961,
+        "report": {
+          "Network": {
+            "precision": 0.9838709677419355,
+            "recall": 0.953125,
+            "f1-score": 0.9682539682539683,
+            "support": 64.0
+          },
+          "Billing": {
+            "precision": 0.9333333333333333,
+            "recall": 0.9655172413793104,
+            "f1-score": 0.9491525423728814,
+            "support": 29.0
+          },
+          "Recharge": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 27.0
+          },
+          "Activation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 28.0
+          },
+          "Other": {
+            "precision": 0.8709677419354839,
+            "recall": 0.9,
+            "f1-score": 0.8852459016393442,
+            "support": 30.0
+          },
+          "accuracy": 0.9606741573033708,
+          "macro avg": {
+            "precision": 0.9576344086021505,
+            "recall": 0.9637284482758621,
+            "f1-score": 0.9605304824532388,
+            "support": 178.0
+          },
+          "weighted avg": {
+            "precision": 0.9615923643832306,
+            "recall": 0.9606741573033708,
+            "f1-score": 0.9609609817204937,
+            "support": 178.0
+          }
+        },
+        "confusion": {
+          "labels": [
+            "Network",
+            "Billing",
+            "Recharge",
+            "Activation",
+            "Other"
+          ],
+          "matrix": [
+            [
+              61,
+              0,
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              28,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              27,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              28,
+              0
+            ],
+            [
+              1,
+              2,
+              0,
+              0,
+              27
+            ]
+          ]
+        }
+      },
+      "baselines": {
+        "majority": {
+          "accuracy": 0.36,
+          "macro_f1": 0.106
+        },
+        "keyword_rules": {
+          "accuracy": 0.708,
+          "macro_f1": 0.682
+        }
+      },
+      "urgency": {
+        "n": 166,
+        "accuracy": 0.97,
+        "high_recall": 1.0,
+        "n_high": 42
+      },
+      "intent_accuracy": 0.994,
+      "gate": {
+        "flag_rate": 0.079,
+        "errors": 7,
+        "errors_flagged": 7,
+        "ambiguous": 12,
+        "ambiguous_flagged": 12,
+        "accuracy_when_not_flagged": 1.0
+      },
+      "by_language": {
+        "English": {
+          "n": 86,
+          "accuracy": 0.942
+        },
+        "Hindi": {
+          "n": 25,
+          "accuracy": 0.96
+        },
+        "Hinglish": {
+          "n": 67,
+          "accuracy": 0.985
+        }
+      },
+      "latency_ms_median": 10.85,
+      "errors": [
+        {
+          "id": "C-G01-0669",
+          "text": "phone me kuch dikkat hai, koi dekho",
+          "true": "Other",
+          "pred": "Billing",
+          "confidence": 0.37,
+          "flagged_for_human": true
+        },
+        {
+          "id": "C-G01-0681",
+          "text": "why is this happening every time",
+          "true": "Billing",
+          "pred": "Other",
+          "confidence": 0.76,
+          "flagged_for_human": true
+        },
+        {
+          "id": "C-G01-0690",
+          "text": "why is this happening evey time",
+          "true": "Network",
+          "pred": "Other",
+          "confidence": 0.71,
+          "flagged_for_human": true
+        },
+        {
+          "id": "C-G01-0697",
+          "text": "कुछ भी काम नहीं कर रहा है. अकाउंट [ACCOUNT]",
+          "true": "Network",
+          "pred": "Other",
+          "confidence": 0.34,
+          "flagged_for_human": true
+        },
+        {
+          "id": "C-G01-0700",
+          "text": "something wrong with my account, plz check asap",
+          "true": "Network",
+          "pred": "Other",
+          "confidence": 0.53,
+          "flagged_for_human": true
+        },
+        {
+          "id": "C-G01-0701",
+          "text": "not happy with the service, do something. my number is [PHONE]",
+          "true": "Other",
+          "pred": "Billing",
+          "confidence": 0.59,
+          "flagged_for_human": true
+        },
+        {
+          "id": "C-G01-0706",
+          "text": "my phone has some issue pls",
+          "true": "Other",
+          "pred": "Network",
+          "confidence": 0.49,
+          "flagged_for_human": true
+        }
+      ]
+    },
+    "seed_test": {
+      "n": 40,
+      "category": {
+        "accuracy": 0.95,
+        "macro_f1": 0.927,
+        "report": {
+          "Network": {
+            "precision": 0.9523809523809523,
+            "recall": 1.0,
+            "f1-score": 0.975609756097561,
+            "support": 20.0
+          },
+          "Billing": {
+            "precision": 1.0,
+            "recall": 0.8333333333333334,
+            "f1-score": 0.9090909090909091,
+            "support": 6.0
+          },
+          "Recharge": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 5.0
+          },
+          "Activation": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 5.0
+          },
+          "Other": {
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1-score": 0.75,
+            "support": 4.0
+          },
+          "accuracy": 0.95,
+          "macro avg": {
+            "precision": 0.9404761904761905,
+            "recall": 0.9166666666666667,
+            "f1-score": 0.9269401330376941,
+            "support": 40.0
+          },
+          "weighted avg": {
+            "precision": 0.9511904761904763,
+            "recall": 0.95,
+            "f1-score": 0.9491685144124169,
+            "support": 40.0
+          }
+        },
+        "confusion": {
+          "labels": [
+            "Network",
+            "Billing",
+            "Recharge",
+            "Activation",
+            "Other"
+          ],
+          "matrix": [
+            [
+              20,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              5,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0,
+              3
+            ]
+          ]
+        }
+      },
+      "baselines": {
+        "majority": {
+          "accuracy": 0.5,
+          "macro_f1": 0.133
+        },
+        "keyword_rules": {
+          "accuracy": 0.825,
+          "macro_f1": 0.78
+        }
+      },
+      "urgency": {
+        "n": 36,
+        "accuracy": 1.0,
+        "high_recall": 1.0,
+        "n_high": 14
+      },
+      "intent_accuracy": 0.944,
+      "gate": {
+        "flag_rate": 0.1,
+        "errors": 2,
+        "errors_flagged": 2,
+        "ambiguous": 4,
+        "ambiguous_flagged": 4,
+        "accuracy_when_not_flagged": 1.0
+      },
+      "by_language": {
+        "English": {
+          "n": 16,
+          "accuracy": 0.875
+        },
+        "Hindi": {
+          "n": 8,
+          "accuracy": 1.0
+        },
+        "Hinglish": {
+          "n": 16,
+          "accuracy": 1.0
+        }
+      },
+      "latency_ms_median": 10.93,
+      "errors": [
+        {
+          "id": "C-B01-016",
+          "text": "need help pls call back",
+          "true": "Other",
+          "pred": "Network",
+          "confidence": 0.6,
+          "flagged_for_human": true
+        },
+        {
+          "id": "C-B01-018",
+          "text": "something wrong with my account, plz check",
+          "true": "Billing",
+          "pred": "Other",
+          "confidence": 0.5,
+          "flagged_for_human": true
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "historical_indexed": 5000,
+  "historical_seed_count": 5000,
+  "historical_changes": {
+    "updated": 0,
+    "removed": 0
+  },
+  "knowledge_indexed": {
+    "kb_faq": 20,
+    "kb_bulletins": 10,
+    "kb_resolved": 6
+  },
+  "knowledge_changes": {
+    "kb_faq": {
+      "updated": 0,
+      "removed": 0
+    },
+    "kb_bulletins": {
+      "updated": 0,
+      "removed": 0
+    },
+    "kb_resolved": {
+      "updated": 0,
+      "removed": 0
+    }
+  },
+  "excluded_by_status": {
+    "draft": 1
+  },
+  "incident_alignment": {
+    "historical_incident_counts": {
+      "INC-B01-01": 124,
+      "INC-B01-02": 123,
+      "INC-B01-03": 124
+    },
+    "aligned_incident_ids": [
+      "INC-B01-02"
+    ],
+    "historical_incident_ids_without_bulletin": [
+      "INC-B01-01",
+      "INC-B01-03"
+    ],
+    "bulletin_incident_ids_without_history": [
+      "INC-G01-01",
+      "INC-G01-04",
+      "INC-G01-07",
+      "INC-G01-10",
+      "INC-G01-13",
+      "INC-G01-16",
+      "INC-G01-19",
+      "INC-G01-22"
+    ],
+    "bulletin_source_links": {
+      "OUT-001": "INC-G01-01",
+      "OUT-002": "INC-G01-04",
+      "OUT-003": "INC-G01-07",
+      "OUT-004": "INC-G01-10",
+      "OUT-005": "INC-G01-13",
+      "OUT-006": "INC-G01-16",
+      "OUT-007": "INC-G01-19",
+      "OUT-008": "INC-G01-22",
+      "OUT-DEMO-001": "INC-B01-02",
+      "OUT-EXP-001": null,
+      "OUT-DRAFT-001": null
+    }
+  }
+}

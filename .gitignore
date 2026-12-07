@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.cache/
+.venv/
+.env
+backend/triage.db
+modelling/artifacts/*.joblib
+# RAG: Chroma database, downloaded e5 model, reference key (keep the key with the database if you copy it)
+storage/
+# large raw files: share over Drive and put them in data/raw/ locally
+data/raw/telecom_corpus_supplimental.csv
+data/raw/Comcast_telecom_complaints_data.csv

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TeleResolve AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" rel="stylesheet">
+  <link href="css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark"><i class="ti ti-antenna" aria-hidden="true"></i></div>
+      TeleResolve AI <small>Complaint triage assistant</small>
+    </div>
+    <div class="spacer"></div>
+    <label class="switch" title="When on, confident and low-risk replies are sent by the AI. Agents can still check or correct every one.">
+      <input type="checkbox" id="autosend"><span class="track"></span><span id="autosend-label">Auto-send</span>
+    </label>
+    <div class="mode" id="mode" title="Where the data comes from"><span class="dot"></span><span>Connecting…</span></div>
+    <button class="link-btn" id="reset-demo" title="Restore the demo data">Reset demo</button>
+  </header>
+
+  <main class="layout">
+    <section class="pane" aria-label="Agent console">
+      <div class="pane-head">
+        <i class="ti ti-headset" aria-hidden="true"></i>
+        <h2>Agent console</h2>
+        <span class="sub">Every complaint is visible and reviewable here</span>
+      </div>
+      <div class="pane-body" id="console"></div>
+    </section>
+
+    <section class="pane chat-pane" aria-label="Customer chat">
+      <div class="pane-head">
+        <div class="avatar"><i class="ti ti-message-chatbot" aria-hidden="true"></i></div>
+        <div class="who"><b>Help chat</b><span><i class="ti ti-point-filled" aria-hidden="true"></i>Customer view (simulated)</span></div>
+      </div>
+      <div class="chat-body" id="chat" aria-live="polite"></div>
+      <div class="chat-foot" id="chat-foot"></div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/mock.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/console.js"></script>
+  <script src="js/chat.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

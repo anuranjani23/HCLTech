@@ -1,0 +1,7 @@
+Decide whether two telecom complaints describe the SAME incident: the same service problem,
+for the same operator, in the same place, at about the same time. Sharing a keyword is not enough.
+
+NEW: {new_text}
+CANDIDATE ({candidate_id}): {candidate_text}
+
+Return JSON only: {{"verdict": "yes" | "no" | "unsure", "candidate_id": "{candidate_id}", "reason": "one sentence"}}

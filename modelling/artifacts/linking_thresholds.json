@@ -1,0 +1,9 @@
+{
+  "tfidf": {
+    "t_high": 0.68,
+    "t_low": 0.05,
+    "evidence_cutoff": 0.15,
+    "tuned_on_pairs": 119,
+    "target_precision": 0.95
+  }
+}
