@@ -1,0 +1,24 @@
+# ---- core: data, preprocessing, modelling, backend (offline, CPU) ----
+numpy>=1.26,<3
+pandas>=2.1
+scikit-learn>=1.4
+joblib>=1.3
+pydantic>=2.10,<3
+fastapi>=0.110
+uvicorn>=0.29
+python-dotenv>=1.0
+pytest>=8,<10
+
+# ---- RAG retrieval (retrieval/ package): Chroma + multilingual e5 + BM25 ----
+# Needed for RETRIEVAL_BACKEND=rag. Without them the backend uses its built-in TF-IDF retrieval.
+# First run downloads intfloat/multilingual-e5-small (~470 MB) into storage/models.
+chromadb>=1.0,<2
+sentence-transformers>=5,<7
+rank-bm25==0.2.2
+
+# ---- LLM drafting (NVIDIA API, OpenAI-compatible) ----
+# The backend calls the API with the standard library; this is only for llm_answering/assistant.py.
+openai>=1.40
+
+# ---- OPTIONAL ----
+# transformers>=4.40 torch>=2.2   # USE_ZEROSHOT=1 -> DeBERTa / XLM-R zero-shot second opinion

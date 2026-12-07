@@ -1,0 +1,102 @@
+{
+  "rows_in": 748,
+  "rows_kept": 740,
+  "dropped": [
+    {
+      "complaint_id": "C-G01-0278",
+      "errors": [
+        "exact duplicate text"
+      ]
+    },
+    {
+      "complaint_id": "C-G01-0439",
+      "errors": [
+        "exact duplicate text"
+      ]
+    },
+    {
+      "complaint_id": "C-G01-0597",
+      "errors": [
+        "exact duplicate text"
+      ]
+    },
+    {
+      "complaint_id": "C-G01-0666",
+      "errors": [
+        "exact duplicate text"
+      ]
+    },
+    {
+      "complaint_id": "C-G01-0667",
+      "errors": [
+        "exact duplicate text"
+      ]
+    },
+    {
+      "complaint_id": "C-G01-0678",
+      "errors": [
+        "exact duplicate text"
+      ]
+    },
+    {
+      "complaint_id": "C-G01-0682",
+      "errors": [
+        "exact duplicate text"
+      ]
+    },
+    {
+      "complaint_id": "C-G01-0693",
+      "errors": [
+        "exact duplicate text"
+      ]
+    }
+  ],
+  "dropped_total": 8,
+  "pii_masked_rows": 187,
+  "by_split": {
+    "seed_test": 40,
+    "train": 522,
+    "test": 178
+  },
+  "by_split_category": {
+    "train": {
+      "Network": 178,
+      "Billing": 87,
+      "Recharge": 82,
+      "Activation": 84,
+      "Other": 91
+    },
+    "test": {
+      "Network": 64,
+      "Billing": 29,
+      "Recharge": 27,
+      "Activation": 28,
+      "Other": 30
+    },
+    "seed_test": {
+      "Network": 20,
+      "Other": 4,
+      "Billing": 6,
+      "Recharge": 5,
+      "Activation": 5
+    }
+  },
+  "by_language": {
+    "English": 322,
+    "Hinglish": 276,
+    "Hindi": 142
+  },
+  "by_urgency": {
+    "High": 184,
+    "Needs review": 44,
+    "Normal": 512
+  },
+  "ambiguous": 44,
+  "incident_groups": 27,
+  "dup_pairs": {
+    "same_incident": 182,
+    "hard_negative": 511,
+    "easy_negative": 182
+  },
+  "warnings": {}
+}
