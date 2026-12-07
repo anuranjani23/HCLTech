@@ -1,0 +1,598 @@
+{
+  "k": 3,
+  "dataset": "manually labelled synthetic cases",
+  "queries": 16,
+  "modes": {
+    "semantic_only": {
+      "duplicates": {
+        "precision_at_k": 0.041666666666666664,
+        "returned_precision": 0.041666666666666664,
+        "recall_at_k": 0.6666666666666666,
+        "hit_rate_at_k": 0.6666666666666666,
+        "mean_reciprocal_rank": 0.6666666666666666,
+        "k": 3,
+        "retrieved": 48,
+        "relevant_retrieved": 2,
+        "positive_queries": 3
+      },
+      "duplicate_false_positive_rate": 1.0,
+      "related_incident_linking_accuracy": 0.875,
+      "related_positive_hits": 0,
+      "related_positive_queries": 2,
+      "knowledge": {
+        "precision_at_k": 0.5833333333333334,
+        "returned_precision": 0.5833333333333334,
+        "recall_at_k": 0.8235294117647058,
+        "hit_rate_at_k": 0.8666666666666667,
+        "mean_reciprocal_rank": 0.7666666666666667,
+        "k": 3,
+        "retrieved": 48,
+        "relevant_retrieved": 28,
+        "positive_queries": 15
+      },
+      "invalid_evidence_rate": 0.4166666666666667,
+      "invalid_evidence_count": 20,
+      "evidence_by_source_type": {
+        "faq": {
+          "precision_at_k": 0.2708333333333333,
+          "returned_precision": 0.5652173913043478,
+          "recall_at_k": 0.7222222222222222,
+          "hit_rate_at_k": 0.8,
+          "mean_reciprocal_rank": 0.8,
+          "k": 3,
+          "retrieved": 23,
+          "relevant_retrieved": 13,
+          "positive_queries": 15
+        },
+        "bulletin": {
+          "precision_at_k": 0.08333333333333333,
+          "returned_precision": 0.3076923076923077,
+          "recall_at_k": 1.0,
+          "hit_rate_at_k": 1.0,
+          "mean_reciprocal_rank": 1.0,
+          "k": 3,
+          "retrieved": 13,
+          "relevant_retrieved": 4,
+          "positive_queries": 3
+        },
+        "resolved": {
+          "precision_at_k": 0.22916666666666666,
+          "returned_precision": 0.9166666666666666,
+          "recall_at_k": 0.9166666666666666,
+          "hit_rate_at_k": 0.9166666666666666,
+          "mean_reciprocal_rank": 0.9166666666666666,
+          "k": 3,
+          "retrieved": 12,
+          "relevant_retrieved": 11,
+          "positive_queries": 12
+        }
+      },
+      "latency_ms": {
+        "median": 67.23159999819472,
+        "p95": 82.47704998211702
+      },
+      "expired_bulletin_rejections_by_source": {},
+      "cases": [
+        {
+          "case_id": "exact_recharge",
+          "duplicates": [
+            "C-HIST-00757",
+            "C-HIST-01364",
+            "C-HIST-01365"
+          ],
+          "related": [],
+          "evidence": [
+            "RES-002",
+            "FAQ-RCH-001",
+            "FAQ-RCH-002"
+          ],
+          "invalid_evidence_ids": [
+            "FAQ-RCH-002"
+          ]
+        },
+        {
+          "case_id": "semantic_recharge",
+          "duplicates": [
+            "C-HIST-00833",
+            "C-HIST-04609",
+            "C-HIST-02825"
+          ],
+          "related": [],
+          "evidence": [
+            "RES-002",
+            "RES-006",
+            "FAQ-ACT-001"
+          ],
+          "invalid_evidence_ids": [
+            "FAQ-ACT-001",
+            "RES-006"
+          ]
+        },
+        {
+          "case_id": "wrong_transaction",
+          "duplicates": [
+            "C-HIST-00757",
+            "C-HIST-01364",
+            "C-HIST-01365"
+          ],
+          "related": [],
+          "evidence": [
+            "RES-002",
+            "FAQ-RCH-001",
+            "FAQ-RCH-002"
+          ],
+          "invalid_evidence_ids": [
+            "FAQ-RCH-002"
+          ]
+        },
+        {
+          "case_id": "exact_esim",
+          "duplicates": [
+            "C-HIST-00745",
+            "C-HIST-01449",
+            "C-HIST-01518"
+          ],
+          "related": [],
+          "evidence": [
+            "FAQ-ACT-002",
+            "RES-003",
+            "FAQ-ACT-003"
+          ],
+          "invalid_evidence_ids": [
+            "FAQ-ACT-003"
+          ]
+        },
+        {
+          "case_id": "no_reference",
+          "duplicates": [
+            "C-HIST-01397",
+            "C-HIST-01398",
+            "C-HIST-02626"
+          ],
+          "related": [],
+          "evidence": [
+            "RES-002",
+            "FAQ-RCH-001",
+            "FAQ-RCH-002"
+          ],
+          "invalid_evidence_ids": [
+            "FAQ-RCH-002"
+          ]
+        },
+        {
+          "case_id": "related_fiber",
+          "duplicates": [
+            "C-HIST-01764",
+            "C-HIST-02704",
+            "C-HIST-00623"
+          ],
+          "related": [],
+          "evidence": [
+            "OUT-DEMO-001",
+            "FAQ-NET-006",
+            "RES-001"
+          ],
+          "invalid_evidence_ids": []
+        },
+        {
+          "case_id": "related_unlinked",
+          "duplicates": [
+            "C-HIST-03195",
+            "C-HIST-00547",
+            "C-HIST-02521"
+          ],
+          "related": [],
+          "evidence": [
+            "OUT-EXP-001",
+            "FAQ-NET-004",
+            "OUT-005"
+          ],
+          "invalid_evidence_ids": [
+            "FAQ-NET-004",
+            "OUT-EXP-001",
+            "OUT-005"
+          ]
+        },
+        {
+          "case_id": "wrong_city",
+          "duplicates": [
+            "C-HIST-00002",
+            "C-HIST-00356",
+            "C-HIST-00005"
+          ],
+          "related": [],
+          "evidence": [
+            "OUT-DEMO-001",
+            "FAQ-NET-006",
+            "RES-001"
+          ],
+          "invalid_evidence_ids": [
+            "OUT-DEMO-001"
+          ]
+        },
+        {
+          "case_id": "expired_demo",
+          "duplicates": [
+            "C-B01-006",
+            "C-HIST-00146",
+            "C-HIST-00116"
+          ],
+          "related": [],
+          "evidence": [
+            "FAQ-NET-006",
+            "RES-001",
+            "OUT-DEMO-001"
+          ],
+          "invalid_evidence_ids": [
+            "OUT-DEMO-001"
+          ]
+        },
+        {
+          "case_id": "historical_vs_current",
+          "duplicates": [
+            "C-HIST-00287",
+            "C-HIST-00344",
+            "C-HIST-00047"
+          ],
+          "related": [],
+          "evidence": [
+            "OUT-DEMO-001",
+            "FAQ-NET-006",
+            "RES-001"
+          ],
+          "invalid_evidence_ids": [
+            "OUT-DEMO-001"
+          ]
+        },
+        {
+          "case_id": "future_demo",
+          "duplicates": [
+            "C-HIST-01764",
+            "C-HIST-02704",
+            "C-HIST-04144"
+          ],
+          "related": [],
+          "evidence": [
+            "OUT-DEMO-001",
+            "FAQ-NET-006",
+            "RES-001"
+          ],
+          "invalid_evidence_ids": [
+            "OUT-DEMO-001"
+          ]
+        },
+        {
+          "case_id": "indore_overlap",
+          "duplicates": [
+            "C-HIST-03769",
+            "C-HIST-00410",
+            "C-HIST-00635"
+          ],
+          "related": [],
+          "evidence": [
+            "OUT-005",
+            "OUT-007",
+            "FAQ-NET-006"
+          ],
+          "invalid_evidence_ids": []
+        },
+        {
+          "case_id": "draft_mobile",
+          "duplicates": [
+            "C-HIST-03497",
+            "C-HIST-00755",
+            "C-HIST-04346"
+          ],
+          "related": [],
+          "evidence": [
+            "FAQ-NET-002",
+            "FAQ-NET-004",
+            "FAQ-NET-001"
+          ],
+          "invalid_evidence_ids": [
+            "FAQ-NET-004"
+          ]
+        },
+        {
+          "case_id": "expired_mobile",
+          "duplicates": [
+            "C-HIST-00010",
+            "C-HIST-03195",
+            "C-HIST-00082"
+          ],
+          "related": [],
+          "evidence": [
+            "OUT-EXP-001",
+            "OUT-002",
+            "OUT-001"
+          ],
+          "invalid_evidence_ids": [
+            "OUT-EXP-001",
+            "OUT-002",
+            "OUT-001"
+          ]
+        },
+        {
+          "case_id": "hindi_fiber",
+          "duplicates": [
+            "C-HIST-00293",
+            "C-HIST-00062",
+            "C-HIST-00317"
+          ],
+          "related": [],
+          "evidence": [
+            "RES-001",
+            "FAQ-NET-006",
+            "OUT-DEMO-001"
+          ],
+          "invalid_evidence_ids": []
+        },
+        {
+          "case_id": "no_evidence",
+          "duplicates": [
+            "C-HIST-01710",
+            "C-HIST-01416",
+            "C-HIST-03310"
+          ],
+          "related": [],
+          "evidence": [
+            "FAQ-BIL-001",
+            "FAQ-ACT-001",
+            "FAQ-BIL-004"
+          ],
+          "invalid_evidence_ids": [
+            "FAQ-BIL-001",
+            "FAQ-ACT-001",
+            "FAQ-BIL-004"
+          ]
+        }
+      ]
+    },
+    "metadata_and_hybrid": {
+      "duplicates": {
+        "precision_at_k": 0.0625,
+        "returned_precision": 1.0,
+        "recall_at_k": 1.0,
+        "hit_rate_at_k": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "k": 3,
+        "retrieved": 3,
+        "relevant_retrieved": 3,
+        "positive_queries": 3
+      },
+      "duplicate_false_positive_rate": 0.0,
+      "related_incident_linking_accuracy": 1.0,
+      "related_positive_hits": 2,
+      "related_positive_queries": 2,
+      "knowledge": {
+        "precision_at_k": 0.6875,
+        "returned_precision": 1.0,
+        "recall_at_k": 0.9705882352941176,
+        "hit_rate_at_k": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "k": 3,
+        "retrieved": 33,
+        "relevant_retrieved": 33,
+        "positive_queries": 15
+      },
+      "invalid_evidence_rate": 0.0,
+      "invalid_evidence_count": 0,
+      "evidence_by_source_type": {
+        "faq": {
+          "precision_at_k": 0.375,
+          "returned_precision": 1.0,
+          "recall_at_k": 1.0,
+          "hit_rate_at_k": 1.0,
+          "mean_reciprocal_rank": 1.0,
+          "k": 3,
+          "retrieved": 18,
+          "relevant_retrieved": 18,
+          "positive_queries": 15
+        },
+        "bulletin": {
+          "precision_at_k": 0.08333333333333333,
+          "returned_precision": 1.0,
+          "recall_at_k": 1.0,
+          "hit_rate_at_k": 1.0,
+          "mean_reciprocal_rank": 1.0,
+          "k": 3,
+          "retrieved": 4,
+          "relevant_retrieved": 4,
+          "positive_queries": 3
+        },
+        "resolved": {
+          "precision_at_k": 0.22916666666666666,
+          "returned_precision": 1.0,
+          "recall_at_k": 0.9166666666666666,
+          "hit_rate_at_k": 0.9166666666666666,
+          "mean_reciprocal_rank": 0.9166666666666666,
+          "k": 3,
+          "retrieved": 11,
+          "relevant_retrieved": 11,
+          "positive_queries": 12
+        }
+      },
+      "latency_ms": {
+        "median": 107.16850000608247,
+        "p95": 132.30612500046846
+      },
+      "expired_bulletin_rejections_by_source": {
+        "OUT-EXP-001": 2,
+        "OUT-DEMO-001": 2
+      },
+      "cases": [
+        {
+          "case_id": "exact_recharge",
+          "duplicates": [
+            "C-HIST-00757"
+          ],
+          "related": [],
+          "evidence": [
+            "RES-002",
+            "FAQ-RCH-001"
+          ],
+          "invalid_evidence_ids": []
+        },
+        {
+          "case_id": "semantic_recharge",
+          "duplicates": [
+            "C-HIST-00757"
+          ],
+          "related": [],
+          "evidence": [
+            "RES-002",
+            "FAQ-RCH-001"
+          ],
+          "invalid_evidence_ids": []
+        },
+        {
+          "case_id": "wrong_transaction",
+          "duplicates": [],
+          "related": [],
+          "evidence": [
+            "RES-002",
+            "FAQ-RCH-001"
+          ],
+          "invalid_evidence_ids": []
+        },
+        {
+          "case_id": "exact_esim",
+          "duplicates": [
+            "C-HIST-00745"
+          ],
+          "related": [],
+          "evidence": [
+            "FAQ-ACT-002",
+            "RES-003"
+          ],
+          "invalid_evidence_ids": []
+        },
+        {
+          "case_id": "no_reference",
+          "duplicates": [],
+          "related": [],
+          "evidence": [
+            "RES-002",
+            "FAQ-RCH-001"
+          ],
+          "invalid_evidence_ids": []
+        },
+        {
+          "case_id": "related_fiber",
+          "duplicates": [],
+          "related": [
+            "C-HIST-00047",
+            "C-HIST-00293"
+          ],
+          "evidence": [
+            "OUT-DEMO-001",
+            "FAQ-NET-006",
+            "RES-001"
+          ],
+          "invalid_evidence_ids": []
+        },
+        {
+          "case_id": "related_unlinked",
+          "duplicates": [],
+          "related": [
+            "C-HIST-00070"
+          ],
+          "evidence": [
+            "FAQ-NET-001",
+            "FAQ-NET-002"
+          ],
+          "invalid_evidence_ids": []
+        },
+        {
+          "case_id": "wrong_city",
+          "duplicates": [],
+          "related": [],
+          "evidence": [
+            "FAQ-NET-006",
+            "RES-001"
+          ],
+          "invalid_evidence_ids": []
+        },
+        {
+          "case_id": "expired_demo",
+          "duplicates": [],
+          "related": [],
+          "evidence": [
+            "FAQ-NET-006",
+            "RES-001"
+          ],
+          "invalid_evidence_ids": []
+        },
+        {
+          "case_id": "historical_vs_current",
+          "duplicates": [],
+          "related": [],
+          "evidence": [
+            "FAQ-NET-006",
+            "RES-001"
+          ],
+          "invalid_evidence_ids": []
+        },
+        {
+          "case_id": "future_demo",
+          "duplicates": [],
+          "related": [],
+          "evidence": [
+            "FAQ-NET-006",
+            "RES-001"
+          ],
+          "invalid_evidence_ids": []
+        },
+        {
+          "case_id": "indore_overlap",
+          "duplicates": [],
+          "related": [],
+          "evidence": [
+            "OUT-005",
+            "FAQ-NET-006",
+            "OUT-007"
+          ],
+          "invalid_evidence_ids": []
+        },
+        {
+          "case_id": "draft_mobile",
+          "duplicates": [],
+          "related": [],
+          "evidence": [
+            "FAQ-NET-002",
+            "FAQ-NET-001"
+          ],
+          "invalid_evidence_ids": []
+        },
+        {
+          "case_id": "expired_mobile",
+          "duplicates": [],
+          "related": [],
+          "evidence": [
+            "FAQ-NET-002",
+            "FAQ-NET-001"
+          ],
+          "invalid_evidence_ids": []
+        },
+        {
+          "case_id": "hindi_fiber",
+          "duplicates": [],
+          "related": [],
+          "evidence": [
+            "RES-001",
+            "OUT-DEMO-001",
+            "FAQ-NET-006"
+          ],
+          "invalid_evidence_ids": []
+        },
+        {
+          "case_id": "no_evidence",
+          "duplicates": [],
+          "related": [],
+          "evidence": [],
+          "invalid_evidence_ids": []
+        }
+      ]
+    }
+  }
+}

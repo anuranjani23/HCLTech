@@ -1,0 +1,14 @@
+{
+  "complaint_id": "CMP-DEMO-001",
+  "text_masked": "Airtel fiber band hai, router pe red LOS light aa rahi hai.",
+  "category": "Network",
+  "intent": "fiber_down",
+  "urgency": "High",
+  "confidence": 0.92,
+  "operator": "Airtel",
+  "service": "Fiber",
+  "location": "Bengaluru",
+  "locality": "HSR Layout",
+  "timestamp": "2026-12-05T13:00:00+05:30",
+  "as_of": "2026-12-05T13:05:00+05:30"
+}
