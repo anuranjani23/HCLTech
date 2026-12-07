@@ -1,0 +1,105 @@
+{
+  "embedder": "tfidf",
+  "thresholds": {
+    "t_high": 0.68,
+    "t_low": 0.05,
+    "evidence_cutoff": 0.15,
+    "tuned_on_pairs": 119,
+    "target_precision": 0.95
+  },
+  "sets": {
+    "train": {
+      "pairs": 570,
+      "positives": 114,
+      "no_filter_at_t_high": {
+        "precision": 0.235,
+        "recall": 0.035
+      },
+      "filter_at_t_high": {
+        "precision": 1.0,
+        "recall": 0.035
+      },
+      "filter_at_t_low": {
+        "precision": 0.944,
+        "recall": 0.746
+      },
+      "hard_negatives_falsely_linked_no_filter": 13,
+      "hard_negatives_falsely_linked_with_filter": 0,
+      "n_hard_negatives": 342,
+      "retrieval_with_filter": {
+        "precision_at_k": 0.917,
+        "recall_at_k": 0.852,
+        "queries": 72,
+        "k": 3
+      },
+      "retrieval_no_filter": {
+        "precision_at_k": 0.093,
+        "recall_at_k": 0.081,
+        "queries": 72,
+        "k": 3
+      }
+    },
+    "test": {
+      "pairs": 264,
+      "positives": 53,
+      "no_filter_at_t_high": {
+        "precision": 0.4,
+        "recall": 0.075
+      },
+      "filter_at_t_high": {
+        "precision": 1.0,
+        "recall": 0.075
+      },
+      "filter_at_t_low": {
+        "precision": 1.0,
+        "recall": 0.981
+      },
+      "hard_negatives_falsely_linked_no_filter": 6,
+      "hard_negatives_falsely_linked_with_filter": 0,
+      "n_hard_negatives": 158,
+      "retrieval_with_filter": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 0.777,
+        "queries": 28,
+        "k": 3
+      },
+      "retrieval_no_filter": {
+        "precision_at_k": 0.262,
+        "recall_at_k": 0.223,
+        "queries": 28,
+        "k": 3
+      }
+    },
+    "seed_test": {
+      "pairs": 41,
+      "positives": 15,
+      "no_filter_at_t_high": {
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "filter_at_t_high": {
+        "precision": null,
+        "recall": 0.0
+      },
+      "filter_at_t_low": {
+        "precision": 1.0,
+        "recall": 0.533
+      },
+      "hard_negatives_falsely_linked_no_filter": 1,
+      "hard_negatives_falsely_linked_with_filter": 0,
+      "n_hard_negatives": 11,
+      "retrieval_with_filter": {
+        "precision_at_k": 1.0,
+        "recall_at_k": 1.0,
+        "queries": 11,
+        "k": 3
+      },
+      "retrieval_no_filter": {
+        "precision_at_k": 0.242,
+        "recall_at_k": 0.258,
+        "queries": 11,
+        "k": 3
+      }
+    }
+  }
+}
